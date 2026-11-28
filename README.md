@@ -1,5 +1,7 @@
 # VerseNotch 插件技能
 
+![VerseNotch 插件技能封面：叠放的歌词浮窗、唱片封面与排版样张](assets/verse-notch-skills-cover.jpg)
+
 为 VerseNotch 制作歌词样式和客户端语言插件，或设计其他类别的插件。每个技能目录包含独立的 `SKILL.md` 和运行所需的文件。
 
 [VerseNotch 官网](https://versenotch.com/) · [插件文档](https://versenotch.com/docs) · [插件广场](https://versenotch.com/plugins)
