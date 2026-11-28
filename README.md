@@ -58,3 +58,5 @@ python3 scripts/pack-preview.py window-style "$demo_dir/window.vnplugin" \
 ```
 
 命令支持五种预览类型。默认使用对应示例配置，可用 `--config` 指定其他 JSON 配置。投稿时按清单填写相同的类型、ID、名称、版本和许可证。服务器和客户端分别校验契约。
+
+- [歌库样式制作（0.3.0）](skills/versenotch-library-style/SKILL.md)
