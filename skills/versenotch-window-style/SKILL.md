@@ -1,31 +1,25 @@
 ---
 name: versenotch-window-style
-description: 为 VerseNotch 设计浮窗宽度、材质、透明度和音乐共振预设，提供不同显示器与辅助功能状态的预览方案。
+description: 制作、校验和打包 VerseNotch 浮窗样式、浮窗材质、前奏等待和音乐共振插件。
 ---
 
-# 设计浮窗样式
+# 制作浮窗插件
 
-0.3.0 开发宿主可单独导入材质、前奏和共振。每种只激活一个包；换歌词时继续使用原选择。config.json 需要 operation 和六位 RGB 色值 color。对应槽位可使用以下 operation 值。
+按用户要调整的效果选择包类型。浮窗样式组合设置尺寸、材质和共振，另三类分别控制独立槽位。
 
-| 包类型 | 通用绘制 | 原版外观绘制 |
-| --- | --- | --- |
-| material | solid、frost | graphite、ocean、pine、bronze、paper、transparent、black |
-| prelude-style | dots、pulse | seven-dots、lifeline |
-| resonance-style | bars、glow | diaphragm、contour、grain、bloom |
+| 类型 | config.json |
+| --- | --- |
+| `window-style` | `width` 为 520、640 或 740 pt，`height` 为 `menu-bar` 或 `extended`，`material` 为 `graphite`、`ocean`、`pine`、`bronze`、`transparent` 或 `black`，`resonance` 为 `off`、`diaphragm`、`contour`、`grain` 或 `bloom`。 |
+| `material` | `operation` 为 `solid`、`frost`、`graphite`、`ocean`、`pine`、`bronze`、`paper`、`transparent` 或 `black`，`color` 为 `#RRGGBB`。 |
+| `prelude-style` | `operation` 为 `dots`、`pulse`、`seven-dots` 或 `lifeline`，`color` 为 `#RRGGBB`。 |
+| `resonance-style` | `operation` 为 `bars`、`glow`、`diaphragm`、`contour`、`grain` 或 `bloom`，`color` 为 `#RRGGBB`。 |
 
-关闭前奏或共振由宿主清空槽位。前奏在首句前生效，共振随播放音量变化，开启减少动态效果时停用。0.3.0 的这三类包分别控制一个槽位。用于较早预览客户端的 window-style 组合包保留原契约。
+`menu-bar` 只显示菜单栏浮窗的播放区，`extended` 为歌词留出空间。组合样式启用期间使用其中的材质和共振，停用后恢复原来的独立槽位。前奏在首句歌词前出现。内建材质和共振使用各自的原生绘制颜色。
 
-在本技能目录运行以下示例，以 --config 传入自定义 JSON。
+保存自定义 `config.json`，在仓库根目录运行 [打包工具](scripts/pack-preview.py)。把命令中的类型、文件名和作者信息换成成品值。
 
 ```sh
-python3 scripts/pack-preview.py material ./graphite.vnplugin --id app.example.graphite --name 石墨 --author Example --license MIT
+python3 scripts/pack-preview.py window-style ./night.vnplugin --id app.example.night --name 夜间浮窗 --author Example --license MIT --config config.json
 ```
 
-
-1. 确认使用场景和优先目标，例如桌面工作时持续显示歌词或随节奏轻量共振。分别记录宽度、材质、圆角、样式层透明度和共振的目标值。宿主允许的枚举和范围以目标版本文档为准。浮窗固定展开，高度由宿主管理。宽度注明 pt 或比例。
-2. 将浮窗轮廓与歌词绘制分别描述。规划控件避让、长歌词裁切和材质下的可读性。桌面全息舞台与浮窗分别给出表现。
-3. 写明暂停、拖动播放、开启系统「减少动态效果」时的表现，以及材质或渲染能力不可用时采用的宿主默认值。
-
-## 交付
-
-提供预设参数表，以及「场景、预期布局、回退结果」验收表。至少覆盖有刘海与无刘海、窄宽、长歌词、切换显示器、减少动态效果和恢复默认样式。若有示意图，用原创示例歌词并标明演示尺寸。
+在 App 的「插件库 → 文件导入」验证。组合样式在插件库启用，独立槽位也可在「外观」切换。检查宽度、歌词区域、播放控件、减少动态效果和停用后恢复。交付验证通过的 `.vnplugin`，可在[插件市场提交](https://versenotch.com/plugins/submit)。

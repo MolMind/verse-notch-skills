@@ -1,16 +1,16 @@
 ---
 name: versenotch-audio-preset
-description: 为 VerseNotch 设计均衡、增益、限幅或音频旁路预设，给出信号链与可复现的音质验收条件。
+description: 制作、校验和打包 VerseNotch 音质预设，调整前级增益及低、中、高频。
 ---
 
-# 设计音质调节预设
+# 制作音质预设
 
-音质预设插件契约尚未开放。交付 Markdown 音频预设提案。参数是设计建议，可用的滤波器、级数、上下限和播放链路由目标宿主确认。
+在 `config.json` 用整数 dB 填写 `preampDb`、`bassDb`、`midDb` 和 `trebleDb`。前级范围为 -12 到 0 dB，各频段范围为 -12 到 +6 dB。例如 `{"preampDb":-3,"bassDb":-1,"midDb":2,"trebleDb":1}`。频段分界约在 220 Hz 和 2.4 kHz。提升频段时预留前级余量，减少触及峰值限制。
 
-1. 确认适用内容、听感目标、输出设备和播放路径。分别标出本地文件与流播的处理位置，宿主支持尚未确认的组合注明待测。
-2. 列出信号链及参数，例如前级增益、均衡、限幅和最终输出。每段写明实际单位和作用，例如频率 Hz、增益 dB、Q 或带宽。检查频率与采样率、可用余量和多段叠加增益。旁路时回到宿主原有链路。
-3. 记录启停、拖动、切歌和切换输出设备时的过渡策略。为不支持的格式、超范围参数、资源不足和处理失败指定回退。主观音色比较使用匹配电平的旁路对照。
+在仓库根目录运行 [打包工具](../versenotch-window-style/scripts/pack-preview.py)，填写实际插件 ID、名称、作者和许可证。
 
-## 交付
+```sh
+python3 scripts/pack-preview.py audio-preset ./vocals.vnplugin --id app.example.vocals --name 清晰人声 --author Example --license MIT --config config.json
+```
 
-提供预设目的、信号链表、带单位的参数表、路径兼容表及实测步骤。至少覆盖削波与峰值、启停爆音、旁路恢复、采样率或设备切换、CPU 开销，以及无法处理的流播路径。未实际测量的结果标记为待验证。
+在 App 的「插件库 → 文件导入」安装并启用。先用本地音频匹配响度并比较启用与停用的听感，再测试目标流播来源。音质处理适用于播放器能提供音频处理回调的来源。交付 `.vnplugin` 和实际验证结果，可在[插件市场提交](https://versenotch.com/plugins/submit)。

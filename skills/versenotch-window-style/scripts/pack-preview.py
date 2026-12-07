@@ -1,4 +1,4 @@
-"""Build a declarative package for the VerseNotch staging marketplace."""
+"""Build a declarative package for the VerseNotch Plugin Market."""
 import argparse
 import json
 from pathlib import Path
@@ -103,6 +103,33 @@ def music_provider_valid(config):
     return True
 
 
+def valid_preset(kind, config):
+    def integer(key, minimum, maximum):
+        value = config.get(key)
+        return (type(value) in (int, float) and minimum <= value <= maximum
+                and value == int(value))
+
+    if kind == "metadata-provider":
+        return set(config) == {"resource", "source"} and (config["resource"], config["source"]) in (
+            ("lyrics", "lrclib"), ("artwork", "musicbrainz")
+        )
+    if kind == "window-style":
+        return (set(config) == {"width", "height", "material", "resonance"}
+                and any(integer("width", width, width) for width in (520, 640, 740))
+                and config["height"] in ("menu-bar", "extended")
+                and config["material"] in ("graphite", "ocean", "pine", "bronze", "transparent", "black")
+                and config["resonance"] in ("off", "diaphragm", "contour", "grain", "bloom"))
+    if kind == "playback-order":
+        return (set(config) == {"strategy", "avoidRecent"}
+                and config["strategy"] in ("sequential", "shuffle", "artist-rotation")
+                and integer("avoidRecent", 0, 50))
+    if kind == "audio-preset":
+        bands = ("bassDb", "midDb", "trebleDb")
+        return (set(config) == {"preampDb", *bands} and integer("preampDb", -12, 0)
+                and all(integer(band, -12, 6) for band in bands))
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("type", choices=EXAMPLES)
@@ -148,11 +175,12 @@ def main():
                 parser.error("music-provider requires a supported provider and optional trusted API endpoints")
         except ValueError as error:
             parser.error(str(error))
-    requires_030 = args.type in LAYER_OPERATIONS or (args.type == "music-provider" and {"endpoints", "rpc"}.intersection(config))
+    if not valid_preset(args.type, config):
+        parser.error(f"config does not match the {args.type} contract")
     manifest = {
         "manifestVersion": 1, "id": args.id, "name": args.name, "type": args.type,
         "version": args.version, "author": args.author, "license": args.license,
-        "minAppVersion": "0.3.0" if requires_030 else "0.2.0", "pluginAPIVersion": 1,
+        "minAppVersion": "0.3.0", "pluginAPIVersion": 1,
         "entry": "config.json", "permissions": [],
     }
     try:

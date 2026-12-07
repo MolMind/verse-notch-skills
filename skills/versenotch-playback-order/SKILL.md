@@ -1,18 +1,18 @@
 ---
 name: versenotch-playback-order
-description: 为 VerseNotch 设计播放顺序算法、候选筛选、权重、防重复和种子复现规则，输出队列提案及验收样例。
+description: 制作、校验和打包 VerseNotch 播放顺序插件，支持顺序、随机和艺人轮换。
 ---
 
-# 设计播放顺序
+# 制作播放顺序插件
 
-播放顺序插件契约尚未开放。交付规则提案和有确定预期的队列样例。宿主负责解析、播放与手动操作，规则只返回候选排序或下一首候选。
+在 `config.json` 填写 `strategy` 和 `avoidRecent`。策略可选 `sequential`、`shuffle` 或 `artist-rotation`，近期回避曲目数为 0 到 50 的整数。例如 `{"strategy":"artist-rotation","avoidRecent":5}`。
 
-1. 定义输入范围、稳定曲目标识、可用属性和缺失值处理。列出候选过滤、分组、权重、排序、近期防重复和同分处理的执行顺序。
-2. 明确当前曲目、手动指定下一首、跳过、单曲循环和队列更改的优先关系。宿主先处理用户明确的队列操作，再对符合条件的曲目应用规则。
-3. 使用随机时固定种子来源、候选排序起点与同种子复现预期。写明输入规模、时间预算和宿主回退。分别处理全被过滤、无可播放项与超时。
+艺人轮换优先选与当前曲目艺人不同的歌曲。回避近期曲目是偏好，当候选都在近期记录中时可继续播放。手动指定的下一首优先。
 
-## 交付
+在仓库根目录运行 [打包工具](../versenotch-window-style/scripts/pack-preview.py)，填写实际插件 ID、名称、作者和许可证。
 
-用伪代码或规则表表达算法。每个样例列出原队列、当前曲目、近期历史、固定种子（如有）、手动操作和期望排序。例如队列为 A、B、C，当前 A，最近播放 B，规则跳过当前与最近一首时，下一首是 C。
+```sh
+python3 scripts/pack-preview.py playback-order ./artist-rotation.vnplugin --id app.example.artist-rotation --name 艺人轮换 --author Example --license MIT --config config.json
+```
 
-至少覆盖空队列、同名不同 ID、真正重复项、同权重、手动跳过、用户指定下一首、未知标签和队列中途变化。
+在 App 的「插件库 → 文件导入」安装并启用，用多位艺人的队列检查选曲、手动指定下一首及停用后的表现。交付 `.vnplugin` 和实际验证结果，可在[插件市场提交](https://versenotch.com/plugins/submit)。
