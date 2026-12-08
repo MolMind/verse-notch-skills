@@ -31,5 +31,5 @@ description: 为 VerseNotch 设计、制作、校验与打包可导入的歌词�
    python3 scripts/vnplugin.py validate /path/to/example.vnplugin --host-version 0.2.3
    ```
 
-4. 使用源码构建的客户端时，可用 `VerseNotch --validate-lyric-plugin /path/to/example.vnplugin` 检查原生解码。在兼容客户端用「插件库 → 从文件导入」检查预览。应用到歌词浮窗后，按[尺寸与裁切验收](references/viewport-and-header.md)检查窄宽窗口、长短歌词、逐行与逐字歌词。动态样式检查循环接缝、暂停、跳转和系统的减少动态效果设置。用相同素材对照导入预览与实际播放。
+4. 使用源码构建的客户端时，可用 `VerseNotch --validate-lyric-plugin /path/to/example.vnplugin` 检查原生解码。在兼容客户端用「共创库 → 从文件导入」检查预览。应用到歌词浮窗后，按[尺寸与裁切验收](references/viewport-and-header.md)检查窄宽窗口、长短歌词、逐行与逐字歌词。动态样式检查循环接缝、暂停、跳转和系统的减少动态效果设置。用相同素材对照导入预览与实际播放。
 5. 交付源目录、`.vnplugin`、插件 ID、版本和验证结果，注明实际测试的客户端与窗口。市场上架另按目标市场的支持版本办理。

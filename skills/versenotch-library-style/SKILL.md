@@ -39,4 +39,4 @@ description: Create, validate, and package VerseNotch library-style plugins for 
 
 将 manifest.json 和 library.json 从 ZIP 根目录打包，移除目录条目、额外文件和 macOS 元数据。封面从宿主读取，包内无需图片。
 
-在 VerseNotch 的「插件库 → 文件导入」验证，启用后查看歌单浏览、歌曲列表、播放和恢复默认。也可向内测版的 `VerseNotchHost --validate-plugin` 传入包路径，用宿主检查安装和恢复。市场规则见 [歌库样式文档](https://versenotch.com/docs/plugins/library-style)。
+在 VerseNotch 的「共创库 → 文件导入」验证，启用后查看歌单浏览、歌曲列表、播放和恢复默认。也可向内测版的 `VerseNotchHost --validate-plugin` 传入包路径，用宿主检查安装和恢复。市场规则见 [歌库样式文档](https://versenotch.com/docs/plugins/library-style)。

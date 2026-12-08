@@ -22,4 +22,4 @@ description: 制作、校验和打包 VerseNotch 浮窗样式、浮窗材质、�
 python3 scripts/pack-preview.py window-style ./night.vnplugin --id app.example.night --name 夜间浮窗 --author Example --license MIT --config config.json
 ```
 
-在 App 的「插件库 → 文件导入」验证。组合样式在插件库启用，独立槽位也可在「外观」切换。检查宽度、歌词区域、播放控件、减少动态效果和停用后恢复。交付验证通过的 `.vnplugin`，可在[插件市场提交](https://versenotch.com/plugins/submit)。
+在 App 的「共创库 → 文件导入」验证。组合样式在共创库启用，独立槽位也可在「外观」切换。检查宽度、歌词区域、播放控件、减少动态效果和停用后恢复。交付验证通过的 `.vnplugin`，公开投稿暂停，作品浏览与官方收录说明见[共创中心](https://versenotch.com/plugins)。

@@ -15,4 +15,4 @@ description: 制作、校验和打包 VerseNotch 播放顺序插件，支持顺�
 python3 scripts/pack-preview.py playback-order ./artist-rotation.vnplugin --id app.example.artist-rotation --name 艺人轮换 --author Example --license MIT --config config.json
 ```
 
-在 App 的「插件库 → 文件导入」安装并启用，用多位艺人的队列检查选曲、手动指定下一首及停用后的表现。交付 `.vnplugin` 和实际验证结果，可在[插件市场提交](https://versenotch.com/plugins/submit)。
+在 App 的「共创库 → 文件导入」安装并启用，用多位艺人的队列检查选曲、手动指定下一首及停用后的表现。交付 `.vnplugin` 和实际验证结果，公开投稿暂停，作品浏览与官方收录说明见[共创中心](https://versenotch.com/plugins)。

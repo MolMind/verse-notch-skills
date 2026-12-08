@@ -13,4 +13,4 @@ description: 制作、校验和打包 VerseNotch 的歌词或封面补全插件�
 python3 scripts/pack-preview.py metadata-provider ./lyrics.vnplugin --id app.example.lyrics --name 在线歌词补全 --author Example --license MIT --config config.json
 ```
 
-在 App 的「插件库 → 文件导入」安装并启用，检查缺少资料的曲目与已有本地资料的曲目。交付 `.vnplugin` 和实际验证结果，可在[插件市场提交](https://versenotch.com/plugins/submit)。
+在 App 的「共创库 → 文件导入」安装并启用，检查缺少资料的曲目与已有本地资料的曲目。交付 `.vnplugin` 和实际验证结果，公开投稿暂停，作品浏览与官方收录说明见[共创中心](https://versenotch.com/plugins)。

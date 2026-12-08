@@ -15,4 +15,4 @@ description: 制作、校验和打包 VerseNotch 支持的音乐平台登录插�
 python3 scripts/pack-preview.py music-provider ./netease.vnplugin --id app.example.netease --name 网易云音乐登录 --author Example --license MIT --config config.json
 ```
 
-在 App 的「插件库 → 文件导入」安装，进入账号信息查看对应平台入口。由用户本人授权并检查登录、退出和会话恢复。交付 `.vnplugin` 和实际验证结果，可在[插件市场提交](https://versenotch.com/plugins/submit)。
+在 App 的「共创库 → 文件导入」安装，进入账号信息查看对应平台入口。由用户本人授权并检查登录、退出和会话恢复。交付 `.vnplugin` 和实际验证结果，公开投稿暂停，作品浏览与官方收录说明见[共创中心](https://versenotch.com/plugins)。
