@@ -1,0 +1,16 @@
+{
+  "contract": "music-provider",
+  "runtime": "wasm",
+  "prompt": "离线回放示例，域名仅用于模拟搜索与播放解析。",
+  "hint": "输入示例关键词",
+  "capabilities": ["search", "playback.resolve"],
+  "routes": {
+    "catalog": {
+      "host": "api.example.org",
+      "method": "GET",
+      "prefix": "/v1",
+      "operations": ["search", "playback.resolve"]
+    }
+  },
+  "mediaHosts": ["media.example.org"]
+}

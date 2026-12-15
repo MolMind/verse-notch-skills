@@ -120,9 +120,12 @@ def pack(files, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     args = parser.add_subparsers(dest="command", required=True)
-    args.add_parser("validate").add_argument("source", type=Path)
+    checking = args.add_parser("validate")
     packaging = args.add_parser("pack")
-    packaging.add_argument("source", type=Path)
+    for command in (checking, packaging):
+        command.add_argument("source", type=Path)
+        command.add_argument("--market", action="store_true",
+                             help="report the matching market catalog for this minAppVersion")
     packaging.add_argument("destination", type=Path)
     options = parser.parse_args()
     try:
@@ -131,13 +134,16 @@ def main():
         files = read_files(options.source)
         manifest = json.loads(files["manifest.json"].decode("utf-8"), object_pairs_hook=unique_object)
         require(isinstance(manifest, dict), "Invalid manifest")
-        revision = "0.3.0" if version(manifest.get("minAppVersion", "")) >= (0, 3, 0) else "0.2.5"
-        catalog_path = Path(__file__).resolve().parents[1] / "references" / f"strings-{revision}.json"
-        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        minimum = version(manifest.get("minAppVersion", ""))
+        revision = "0.5.5" if minimum >= (0, 5, 5) else "0.3.0" if minimum >= (0, 3, 0) else "0.2.5"
+        path = Path(__file__).resolve().parents[1] / "references" / f"strings-{revision}.json"
+        catalog = json.loads(path.read_text(encoding="utf-8"))
         locale, translated = validate(files, catalog)
+        if options.market:
+            print(f"Market catalog {revision} checked")
         if options.command == "pack":
             pack(files, options.destination)
-        print(f"{locale}: {translated}/{len(catalog)} translated ({translated / len(catalog):.1%})")
+        print(f"{locale}: {translated}/{len(catalog)} translated ({translated / len(catalog):.1%}) · Mac {revision}")
     except (OSError, ValueError, zipfile.BadZipFile) as error:
         print(error, file=sys.stderr)
         return 1

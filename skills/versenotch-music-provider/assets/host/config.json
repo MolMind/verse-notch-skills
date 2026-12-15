@@ -1,0 +1,44 @@
+{
+  "contract": "music-provider",
+  "runtime": "host",
+  "hostProvider": "netease",
+  "prompt": "使用宿主提供的网易云音乐账号入口。",
+  "hint": "搜索歌曲",
+  "browse": "推荐",
+  "capabilities": [
+    "search",
+    "playback.resolve",
+    "lyrics",
+    "auth.begin",
+    "auth.advance",
+    "auth.logout",
+    "library.playlists",
+    "library.tracks"
+  ],
+  "mediaHosts": [
+    "*.music.126.net",
+    "*.126.net"
+  ],
+  "artworkHosts": [
+    "*.music.126.net",
+    "*.126.net"
+  ],
+  "routes": {
+    "core": {
+      "host": "music.163.com",
+      "method": "POST",
+      "prefix": "/",
+      "operations": [
+        "search",
+        "playback.resolve",
+        "lyrics",
+        "auth.begin",
+        "auth.advance",
+        "auth.logout",
+        "library.playlists",
+        "library.tracks"
+      ],
+      "credential": "exchange"
+    }
+  }
+}

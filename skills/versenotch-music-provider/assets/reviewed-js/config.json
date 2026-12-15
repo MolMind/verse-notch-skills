@@ -1,0 +1,13 @@
+{
+  "contract": "music-provider",
+  "runtime": "reviewed-js",
+  "prompt": "账号模块离线探测示例，未接入真实服务。",
+  "hint": "搜索曲目",
+  "capabilities": ["search", "playback.resolve", "auth.begin", "auth.advance", "auth.logout"],
+  "routes": {
+    "start": {"host": "login.example.org", "method": "POST", "prefix": "/begin", "operations": ["auth.begin"]},
+    "poll": {"host": "login.example.org", "method": "POST", "prefix": "/poll", "operations": ["auth.advance"], "credential": "exchange"},
+    "catalog": {"host": "api.example.org", "method": "GET", "prefix": "/v1", "operations": ["search", "playback.resolve"]}
+  },
+  "mediaHosts": ["media.example.org"]
+}

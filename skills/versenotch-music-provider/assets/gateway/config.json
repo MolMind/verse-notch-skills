@@ -1,0 +1,14 @@
+{
+  "contract": "music-provider",
+  "runtime": "gateway",
+  "prompt": "搜索公开曲库",
+  "hint": "输入歌曲或歌手",
+  "capabilities": ["search", "playback.resolve", "lyrics"],
+  "mediaHosts": ["media.example.org"],
+  "artworkHosts": ["images.example.org"],
+  "routes": {
+    "find": {"host": "music.example.org", "method": "GET", "prefix": "/search", "operations": ["search"]},
+    "play": {"host": "music.example.org", "method": "GET", "prefix": "/resolve", "operations": ["playback.resolve"]},
+    "text": {"host": "music.example.org", "method": "GET", "prefix": "/lyrics", "operations": ["lyrics"]}
+  }
+}

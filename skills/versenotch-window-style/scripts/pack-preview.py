@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+import sys
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 
@@ -15,92 +15,11 @@ LAYER_OPERATIONS = {
 
 EXAMPLES = {
     **{kind: {"operation": ops[0], "color": "#395575"} for kind, ops in LAYER_OPERATIONS.items()},
-    "music-provider": {"provider": "netease"},
     "metadata-provider": {"resource": "lyrics", "source": "lrclib"},
     "window-style": {"width": 640, "height": "extended", "material": "graphite", "resonance": "off"},
     "playback-order": {"strategy": "artist-rotation", "avoidRecent": 5},
     "audio-preset": {"preampDb": -3, "bassDb": 2, "midDb": 0, "trebleDb": 1},
 }
-
-
-MUSIC_PROVIDER_HOSTS = {
-    "kugou": {
-        "playback": "gateway.kugou.com",
-        "registerDevice": "userservice.kugou.com",
-        "recommendations": "m.kugou.com",
-        "cloudTracks": "gateway.kugou.com",
-        "publicTracks": "gateway.kugou.com",
-        "legacyPublicTracks": "mobiles.kugou.com",
-        "qrCreate": "login-user.kugou.com",
-        "qrPoll": "login-user.kugou.com",
-        "ownedPlaylists": "gateway.kugou.com",
-        "resolve": "m.kugou.com",
-        "search": "songsearch.kugou.com",
-        "lyrics": "m.kugou.com"
-    },
-    "netease": {
-        "legacySearch": "music.163.com",
-        "lyrics": "interface3.music.163.com",
-        "/api/cloudsearch/pc": "interface.music.163.com",
-        "/api/login/qrcode/client/login": "interface.music.163.com",
-        "/api/login/qrcode/unikey": "interface.music.163.com",
-        "/api/personalized/playlist": "interface.music.163.com",
-        "/api/playmode/intelligence/list": "interface.music.163.com",
-        "/api/radio/like": "interface.music.163.com",
-        "/api/song/enhance/player/url/v1": "interface.music.163.com",
-        "/api/song/like/get": "interface.music.163.com",
-        "/api/user/playlist": "interface.music.163.com",
-        "/api/v1/discovery/simiSong": "interface.music.163.com",
-        "/api/v1/radio/get": "interface.music.163.com",
-        "/api/v3/discovery/recommend/songs": "interface.music.163.com",
-        "/api/v3/song/detail": "interface.music.163.com",
-        "/api/v6/playlist/detail": "interface.music.163.com",
-        "/api/w/nuser/account/get": "interface.music.163.com"
-    },
-    "qq": {
-        "recommendations": "c.y.qq.com",
-        "publicTracks": "c.y.qq.com",
-        "qrCreate": "ssl.ptlogin2.qq.com",
-        "qrPoll": "ssl.ptlogin2.qq.com",
-        "checkSignature": "ssl.ptlogin2.graph.qq.com",
-        "loginJump": "graph.qq.com",
-        "authorize": "graph.qq.com",
-        "loginCallback": "y.qq.com",
-        "musicRPC": "u.y.qq.com",
-        "lyrics": "c.y.qq.com",
-        "legacySearch": "c.y.qq.com"
-    }
-}
-
-def music_provider_valid(config):
-    provider = config.get("provider")
-    if not isinstance(provider, str) or provider not in MUSIC_PROVIDER_HOSTS:
-        return False
-    if not set(config) <= {"provider", "endpoints", "rpc"}:
-        return False
-    if "rpc" in config:
-        rpc = config["rpc"]
-        if provider != "qq" or not isinstance(rpc, dict) or not rpc:
-            return False
-        for operation, name in rpc.items():
-            if (operation not in {"login", "ownedPlaylists", "playlistTracks", "resolve", "search"}
-                    or not isinstance(name, str) or len(name) > 128
-                    or not re.fullmatch(r"[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+/[A-Za-z0-9_]+", name)):
-                return False
-    endpoints = config.get("endpoints", {})
-    if "endpoints" in config and (not isinstance(endpoints, dict) or not endpoints):
-        return False
-    for operation, address in endpoints.items():
-        host = MUSIC_PROVIDER_HOSTS[provider].get(operation)
-        if not host or not isinstance(address, str):
-            return False
-        parts = urlsplit(address)
-        if (address != f"https://{host}{parts.path}"
-                or not re.fullmatch(r"/[a-zA-Z0-9._/&=-]{1,255}", parts.path)
-                or any(part in ("", ".", "..") for part in parts.path[1:].split("/"))
-                or (operation.startswith("/api/") and not parts.path.startswith("/eapi/"))):
-            return False
-    return True
 
 
 def valid_preset(kind, config):
@@ -132,6 +51,8 @@ def valid_preset(kind, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["music-provider"]:
+        parser.error("music-provider requires API 3. Use scripts/pack-provider-v3.py with a standard config.json.")
     parser.add_argument("type", choices=EXAMPLES)
     parser.add_argument("output", type=Path)
     parser.add_argument("--id", required=True)
@@ -169,12 +90,6 @@ def main():
             parser.error("layer config requires a supported operation and color")
         if not isinstance(config["color"], str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", config["color"]):
             parser.error("layer color must be #RRGGBB")
-    if args.type == "music-provider":
-        try:
-            if not music_provider_valid(config):
-                parser.error("music-provider requires a supported provider and optional trusted API endpoints")
-        except ValueError as error:
-            parser.error(str(error))
     if not valid_preset(args.type, config):
         parser.error(f"config does not match the {args.type} contract")
     manifest = {

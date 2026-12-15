@@ -30,7 +30,7 @@
 
 gapShots 为空时保留底景。有图集时，宿主在歌词空档按 holdMs 顺序切换镜头，镜头内按 cycleMs 循环播放。系统减少动态效果时取固定帧。图集放在 assets/ 下，PNG 或 JPEG，单边上限 4096 像素，宽高必须分别整除 columns、rows，单包全部间奏图集合计最多 1600 万像素。其他范围见[舞台契约](stage-v4.schema.json)。字幕区和镜头始终经过宿主中层裁剪。
 
-API v4 支持在包内提供 `assets/cover.png` 作为插件库和外观页的静态封面。使用单帧 PNG，宽、高各不超过 1024 像素，文件不超过 1 MiB。封面和演出背景分别制作。
+API v4 支持在包内提供 `assets/cover.png` 作为共创库和外观页的静态封面。使用单帧 PNG，宽、高各不超过 1024 像素，文件不超过 1 MiB。封面和演出背景分别制作。
 
 纵向排字可在 theme.json 使用 `glyphMotion: "columns"`。用 stage.json 的 caption.frame 决定排字区域。紧凑窗口每列三个字，高画布每列五个字；每页最多三列，按播放位置翻页，跳播和减少动态效果时保留可读布局。
 
