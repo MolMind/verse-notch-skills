@@ -9,7 +9,7 @@ description: 评估或接入 VerseNotch Mac 音乐来源，制作和校验 music
 
 ## 选择实现
 
-Mac 客户端和市场要求 `type` 与 `config.contract` 均为 `music-provider`，`pluginAPIVersion` 为 `3`，`minAppVersion` 至少 `0.5.5`。旧的 `provider/endpoints/rpc`、v2 网关、`actions/1` 和 `actions/2` 不能直接送审，迁移时重新核对能力、身份和授权范围。
+Mac 客户端和市场要求 `type` 与 `config.contract` 均为 `music-provider`，`pluginAPIVersion` 为 `3`。只读网关和免登录 WASM 要求客户端至少为 `0.5.6`，原生来源、带登录的 WASM 和受审 JS 要求至少为 `0.5.5`。旧的 `provider/endpoints/rpc`、v2 网关、`actions/1` 和 `actions/2` 不能直接送审，迁移时重新核对能力、身份和授权范围。
 
 | `runtime` | 适用情况 | 当前交付边界 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ python3 scripts/pack-provider-v3.py assets/wasm sample.vnplugin --id app.example
 python3 scripts/pack-provider-v3.py assets/reviewed-js account.vnplugin --id app.example.account --name Account --author Example --license MIT --version 1.0.0
 ```
 
-默认最低版本为 `0.5.5`。如果依赖更高版本，传 `--min-app`。随附 JS 模板的 `__VN_MANIFEST_ID__` 会替换为 `--id` 的值。自有模块的 `probe` 也要与清单匹配。仓库根目录的 `scripts/pack-provider-v3.py` 也可调用，源路径相对于当前目录。旧 `pack-preview.py` 只用于其他声明式预设。
+打包器根据运行时和登录能力填写 `minAppVersion`。如需更高版本，传 `--min-app`。低于对应最低版本时，打包器会拒绝生成候选包。随附 JS 模板的 `__VN_MANIFEST_ID__` 会替换为 `--id` 的值。自有模块的 `probe` 也要与清单匹配。仓库根目录的 `scripts/pack-provider-v3.py` 也可调用，源路径相对于当前目录。旧 `pack-preview.py` 只用于其他声明式预设。
 
 ## 验收与交付
 

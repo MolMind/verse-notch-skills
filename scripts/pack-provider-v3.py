@@ -94,7 +94,7 @@ def music_provider_valid(config):
 
 
 
-def build(source, platform, plugin_id, name, author, license, version, minimum="0.5.5"):
+def build(source, platform, plugin_id, name, author, license, version, minimum=None):
     if platform == "dynamic":
         return tool["build"](source, plugin_id, name, author, license, version, minimum)
     if platform not in MUSIC_PROVIDER_HOSTS or (source / "config.json").exists():

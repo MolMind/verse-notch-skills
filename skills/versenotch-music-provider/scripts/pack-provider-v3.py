@@ -13,6 +13,7 @@ import tempfile
 import zipfile
 
 MINIMUM = "0.5.5"
+PUBLIC_MINIMUM = "0.5.6"
 HOSTS = {"netease", "qq", "kugou"}
 AUTH = {"auth.begin", "auth.advance", "auth.logout"}
 LIBRARY = {"library.playlists", "library.tracks"}
@@ -140,7 +141,12 @@ def base_files(config, plugin_id, name, author, license, version, minimum):
     if plugin_id in {"app.versenotch." + host for host in HOSTS}:
         require(config.get("hostProvider") == plugin_id.split(".")[-1], "Reserved ID must use its matching hostProvider")
     version_tuple(version)
-    require(version_tuple(minimum) >= version_tuple(MINIMUM), f"minAppVersion must be at least {MINIMUM}")
+    runtime = config.get("runtime")
+    public = runtime == "gateway" or (runtime == "wasm" and "auth.begin" not in config["capabilities"])
+    floor = PUBLIC_MINIMUM if public else MINIMUM
+    if minimum is None:
+        minimum = floor
+    require(version_tuple(minimum) >= version_tuple(floor), f"minAppVersion must be at least {floor}")
     for key, value, limit in (("name", name, 80), ("author", author, 100), ("license", license, 100)):
         require(value and value.strip() == value and len(value.encode()) <= limit, f"Invalid {key}")
     manifest = dict(manifestVersion=1, id=plugin_id, name=name, type="music-provider", version=version,
@@ -173,7 +179,7 @@ def compile_wasm(source, provider, login):
     return files
 
 
-def build(source, plugin_id, name, author, license, version, minimum=MINIMUM):
+def build(source, plugin_id, name, author, license, version, minimum=None):
     raw = read_limited(source / "config.json", 64 << 10)
     config = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     validate_config(config)
@@ -209,7 +215,7 @@ def main(legacy_builder=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory containing config.json and runtime sources")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--min-app", default=MINIMUM)
+    parser.add_argument("--min-app", help="Minimum client version (defaults to the runtime's first supported version)")
     if legacy_builder:
         parser.add_argument("--provider", help=argparse.SUPPRESS)
     for field in ("id", "name", "author", "license", "version"):

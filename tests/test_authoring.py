@@ -42,12 +42,22 @@ class AuthoringTests(unittest.TestCase):
                 self.assertEqual(set(z.namelist()), {"manifest.json", "config.json"} | extras)
                 manifest = json.loads(z.read("manifest.json"))
                 self.assertEqual(manifest["pluginAPIVersion"], 3)
-                self.assertEqual(manifest["minAppVersion"], "0.5.5")
+                self.assertEqual(manifest["minAppVersion"], "0.5.6" if runtime == "gateway" else "0.5.5")
                 self.assertEqual(json.loads(z.read("config.json"))["runtime"], runtime)
                 if runtime == "reviewed-js":
                     self.assertIn(b"plugin.app.example.account", z.read("adapter.cjs"))
             self.cli(PACK, source, one, *FIELDS, "--version", "1.1.0", success=False)
             self.assertEqual(one.read_bytes(), two.read_bytes())
+
+    def test_public_runtime_minimum(self):
+        for runtime in ("gateway", "wasm"):
+            source = MUSIC / "assets" / runtime
+            result = self.cli(PACK, source, self.output, *FIELDS, "--min-app", "0.5.5", success=False)
+            self.assertIn("at least 0.5.6", result.stderr)
+            self.assertFalse(self.output.exists())
+        self.cli(PACK, MUSIC / "assets/gateway", self.output, *FIELDS, "--min-app", "0.5.10")
+        with zipfile.ZipFile(self.output) as archive:
+            self.assertEqual(json.loads(archive.read("manifest.json"))["minAppVersion"], "0.5.10")
 
     def test_old_commands_and_invalid_contracts_do_not_write(self):
         self.cli(ROOT / "scripts/pack-preview.py", "music-provider", self.output, *FIELDS, success=False)

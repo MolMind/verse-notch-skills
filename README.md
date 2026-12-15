@@ -31,7 +31,7 @@
 请使用 https://github.com/MolMind/verse-notch-skills/tree/main/skills/versenotch-music-provider 评估我提供的音乐服务接口。先核对搜索、播放、歌词、账号与歌单能力，说明哪些需要宿主支持。能实现的部分请按标准契约制作候选包，附上源码、SHA-256 和验证记录。缺少授权或接口资料时，请列出具体缺口。
 ```
 
-Mac 的标准音乐来源插件使用 `music-provider` API 3，最低客户端版本为 `0.5.5`。已有固定 HTTPS 接口的公开曲库可使用[只读网关模板](skills/versenotch-music-provider/assets/gateway/config.json)。需要转换请求、解析响应或登录时，参见[运行时选择和验收要求](skills/versenotch-music-provider/SKILL.md)。
+Mac 的标准音乐来源插件使用 `music-provider` API 3。只读网关和免登录 WASM 要求客户端至少为 `0.5.6`，原生来源、带登录的 WASM 和受审 JS 要求至少为 `0.5.5`。已有固定 HTTPS 接口的公开曲库可使用[只读网关模板](skills/versenotch-music-provider/assets/gateway/config.json)。需要转换请求、解析响应或登录时，参见[运行时选择和验收要求](skills/versenotch-music-provider/SKILL.md)。
 
 ## 安装和更新
 

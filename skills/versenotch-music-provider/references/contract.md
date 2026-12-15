@@ -2,7 +2,7 @@
 
 ## 清单、身份和包内容
 
-打包器生成 `manifestVersion: 1`、`type: "music-provider"`、`entry: "config.json"`、`permissions: []`、`pluginAPIVersion: 3`，最低版本为 `0.5.5`。插件 ID 使用自有小写反向域名，至少三段。版本号与 API 版本独立。
+打包器生成 `manifestVersion: 1`、`type: "music-provider"`、`entry: "config.json"`、`permissions: []`、`pluginAPIVersion: 3`。只读网关和免登录 WASM 要求客户端至少为 `0.5.6`，原生来源、带登录的 WASM 和受审 JS 要求至少为 `0.5.5`。插件 ID 使用自有小写反向域名，至少三段。版本号与 API 版本独立。
 
 市场按首发包核对升级身份。市场和 Mac 的 `host` 后端沿用 `music-provider.<hostProvider>` 槽位，其余来源使用 `music-provider.plugin.<manifest.id>`。不能靠改同一个包的 `hostProvider` 切换平台。`app.versenotch.netease`、`app.versenotch.qq`、`app.versenotch.kugou` 对应内置平台，请勿冒用。
 
